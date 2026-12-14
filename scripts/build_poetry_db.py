@@ -437,6 +437,66 @@ def main():
                     is_featured=0,
                 )
 
+    print("6b. Loading 全宋诗 (Plan B)...")
+    featured_song_poets = {"苏轼", "王安石", "陆游", "杨万里", "范成大", "黄庭坚", "欧阳修", "朱熹", "林逋", "文天祥"}
+    for path_str in sorted(glob.glob(str(repo_dir / "全唐诗" / "poet.song.*.json"))):
+        data = load_json_safe(Path(path_str))
+        if isinstance(data, list):
+            for item in data:
+                author_s = to_simplified(item.get("author", ""))
+                add_poem(
+                    title=item.get("title", ""),
+                    author=author_s,
+                    dynasty="宋",
+                    category="诗",
+                    content=clean_paragraphs(item.get("paragraphs", [])),
+                    tags=item.get("tags") or [],
+                    is_featured=1 if (author_s in featured_song_poets and len(item.get("paragraphs") or []) <= 4) else 0,
+                )
+
+    print("6c. Loading 元曲, 曹操诗集, 纳兰性德...")
+    yuanqu_path = repo_dir / "元曲" / "yuanqu.json"
+    if yuanqu_path.exists():
+        data = load_json_safe(yuanqu_path) or []
+        for item in data:
+            add_poem(
+                title=item.get("title", ""),
+                author=item.get("author", ""),
+                dynasty="元",
+                category="曲",
+                content=clean_paragraphs(item.get("paragraphs", [])),
+                tags=["元曲"],
+                is_featured=1 if item.get("author") in ("马致远", "关汉卿", "张养浩", "白朴") else 0,
+            )
+
+    caocao_path = repo_dir / "曹操诗集" / "caocao.json"
+    if caocao_path.exists():
+        data = load_json_safe(caocao_path) or []
+        for item in data:
+            add_poem(
+                title=item.get("title", ""),
+                author="曹操",
+                dynasty="汉魏",
+                category="诗",
+                content=clean_paragraphs(item.get("paragraphs", [])),
+                tags=["曹操诗集"],
+                is_featured=1,
+            )
+
+    nalan_path = repo_dir / "纳兰性德" / "纳兰性德诗集.json"
+    if nalan_path.exists():
+        data = load_json_safe(nalan_path) or []
+        for item in data:
+            add_poem(
+                title=item.get("title", ""),
+                author="纳兰性德",
+                dynasty="清",
+                category="词",
+                content=clean_paragraphs(item.get("para", []) or item.get("paragraphs", [])),
+                tags=["纳兰词"],
+                is_featured=1,
+            )
+
     print("7. Loading Authors...")
     for author_file, dyn in [
         (repo_dir / "全唐诗" / "authors.tang.json", "唐"),
@@ -528,6 +588,7 @@ def main():
     cur.execute("CREATE INDEX index_poems_dynasty ON poems(dynasty);")
     cur.execute("CREATE INDEX index_poems_category ON poems(category);")
     cur.execute("CREATE INDEX index_poems_author ON poems(author);")
+    cur.execute("CREATE INDEX index_poems_title ON poems(title);")
     cur.execute("CREATE INDEX index_poems_is_featured ON poems(is_featured);")
 
     conn.commit()

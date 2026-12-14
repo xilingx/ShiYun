@@ -20,7 +20,7 @@ import com.poetry.nia.core.designsystem.theme.LocalPoetryColors
 
 /**
  * Traditional Chinese cinnabar-red square seal stamp (朱砂印章),
- * matching the iconic dynasty/brand stamp aesthetic from XiChuangZhu.
+ * accenting dynasty and brand attribution in classical style.
  */
 @Composable
 fun CinnabarSeal(

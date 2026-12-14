@@ -24,8 +24,8 @@ import com.poetry.nia.core.model.Poem
 import com.poetry.nia.core.model.PoemFontStyle
 
 /**
- * Traditional right-to-left vertical poetry layout (古风竖排),
- * inspired by XiChuangZhu's vertical quote & reader display.
+ * Traditional right-to-left vertical poetry layout (古风竖排)
+ * for classical Chinese quote and reader display.
  */
 @Composable
 fun VerticalPoemLayout(

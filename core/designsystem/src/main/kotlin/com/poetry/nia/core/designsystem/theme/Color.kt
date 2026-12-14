@@ -2,7 +2,7 @@ package com.poetry.nia.core.designsystem.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Authentic Chinese traditional colors inspired by XiChuangZhu analysis
+// Traditional Chinese color palette (Xuan paper, ink, cinnabar, bamboo)
 val CinnabarRed = Color(0xFF8C1818)          // 朱砂红 (day accent & seal)
 val CinnabarRedLight = Color(0xFFA82B2B)
 val CinnabarRedDark = Color(0xFFD36B6B)      // 暖珊瑚红 (night accent)

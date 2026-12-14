@@ -24,6 +24,9 @@ data class Poem(
         get() = when {
             dynasty.startsWith("唐") -> "唐"
             dynasty.startsWith("宋") -> "宋"
+            dynasty.startsWith("元") -> "元"
+            dynasty.startsWith("清") -> "清"
+            dynasty.startsWith("汉") -> "汉"
             dynasty.startsWith("五代") -> "五"
             dynasty.startsWith("先秦") -> "秦"
             dynasty.isNotBlank() -> dynasty.take(1)

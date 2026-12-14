@@ -12,6 +12,7 @@ import com.poetry.nia.core.model.Poem
         Index(value = ["dynasty"]),
         Index(value = ["category"]),
         Index(value = ["author"]),
+        Index(value = ["title"]),
         Index(value = ["is_featured"]),
     ],
 )

@@ -15,7 +15,7 @@ import com.poetry.nia.core.database.model.RecentSearchEntity
         PoemEntity::class,
         AuthorEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class PoetryDatabase : RoomDatabase() {

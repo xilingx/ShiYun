@@ -27,6 +27,9 @@ captures/
 .cxx/
 .externalNativeBuild/
 
+# Prebuilt offline corpus DB (>100MB in full Plan B; regenerate via scripts/)
+core/database/src/main/assets/database/poetry.db
+
 # Python cache
 scripts/__pycache__/
 *.pyc
