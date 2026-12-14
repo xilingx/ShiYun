@@ -44,6 +44,7 @@ class MainActivity : ComponentActivity() {
 
             PoetryTheme(
                 paperTheme = prefs.paperTheme,
+                accentTheme = prefs.accentTheme,
                 fontStyle = prefs.fontStyle,
             ) {
                 PoetryApp()

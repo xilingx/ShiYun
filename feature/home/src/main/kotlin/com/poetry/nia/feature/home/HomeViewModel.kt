@@ -6,8 +6,11 @@ import com.poetry.nia.core.data.repository.BookmarkRepository
 import com.poetry.nia.core.data.repository.PoemRepository
 import com.poetry.nia.core.data.repository.UserDataRepository
 import com.poetry.nia.core.domain.pinyin.PinyinAnnotator
+import com.poetry.nia.core.model.AccentColorTheme
+import com.poetry.nia.core.model.PaperTheme
 import com.poetry.nia.core.model.PinyinChar
 import com.poetry.nia.core.model.Poem
+import com.poetry.nia.core.model.PoemFontStyle
 import com.poetry.nia.core.model.PoemWithBookmark
 import com.poetry.nia.core.model.ReadingPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -127,5 +130,29 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             bookmarkRepository.toggleBookmark(poemId)
         }
+    }
+
+    fun setShowPinyin(show: Boolean) {
+        viewModelScope.launch { userDataRepository.setShowPinyin(show) }
+    }
+
+    fun setPaperTheme(theme: PaperTheme) {
+        viewModelScope.launch { userDataRepository.setPaperTheme(theme) }
+    }
+
+    fun setAccentTheme(accent: AccentColorTheme) {
+        viewModelScope.launch { userDataRepository.setAccentTheme(accent) }
+    }
+
+    fun setFontStyle(style: PoemFontStyle) {
+        viewModelScope.launch { userDataRepository.setFontStyle(style) }
+    }
+
+    fun setFontScale(scale: Float) {
+        viewModelScope.launch { userDataRepository.setFontScale(scale) }
+    }
+
+    fun setVerticalLayout(vertical: Boolean) {
+        viewModelScope.launch { userDataRepository.setVerticalLayout(vertical) }
     }
 }

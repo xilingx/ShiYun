@@ -49,6 +49,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.poetry.nia.core.designsystem.component.CinnabarSeal
 import com.poetry.nia.core.designsystem.component.XuanPaperBackground
 import com.poetry.nia.core.designsystem.theme.LocalPoetryColors
+import com.poetry.nia.core.model.AccentColorTheme
 import com.poetry.nia.core.model.PaperTheme
 import com.poetry.nia.core.model.PoemFontStyle
 import com.poetry.nia.core.ui.ReadingSettingsSheet
@@ -68,6 +69,7 @@ fun PoemDetailRoute(
         onToggleBookmark = viewModel::toggleBookmark,
         onTogglePinyin = viewModel::setShowPinyin,
         onSelectPaperTheme = viewModel::setPaperTheme,
+        onSelectAccentTheme = viewModel::setAccentTheme,
         onSelectFontStyle = viewModel::setFontStyle,
         onFontScaleChange = viewModel::setFontScale,
         onToggleVertical = viewModel::setVerticalLayout,
@@ -81,6 +83,7 @@ fun PoemDetailScreen(
     onToggleBookmark: () -> Unit,
     onTogglePinyin: (Boolean) -> Unit,
     onSelectPaperTheme: (PaperTheme) -> Unit,
+    onSelectAccentTheme: (AccentColorTheme) -> Unit,
     onSelectFontStyle: (PoemFontStyle) -> Unit,
     onFontScaleChange: (Float) -> Unit,
     onToggleVertical: (Boolean) -> Unit,
@@ -303,6 +306,7 @@ fun PoemDetailScreen(
             onDismiss = { showSettings = false },
             onTogglePinyin = onTogglePinyin,
             onSelectPaperTheme = onSelectPaperTheme,
+            onSelectAccentTheme = onSelectAccentTheme,
             onSelectFontStyle = onSelectFontStyle,
             onFontScaleChange = onFontScaleChange,
             onToggleVertical = onToggleVertical,

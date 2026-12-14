@@ -1,5 +1,6 @@
 package com.poetry.nia.core.data.repository
 
+import com.poetry.nia.core.model.AccentColorTheme
 import com.poetry.nia.core.model.Author
 import com.poetry.nia.core.model.PaperTheme
 import com.poetry.nia.core.model.Poem
@@ -47,6 +48,7 @@ interface UserDataRepository {
     val readingPreferences: Flow<ReadingPreferences>
     suspend fun setShowPinyin(show: Boolean)
     suspend fun setPaperTheme(theme: PaperTheme)
+    suspend fun setAccentTheme(accent: AccentColorTheme)
     suspend fun setFontStyle(fontStyle: PoemFontStyle)
     suspend fun setFontScale(scale: Float)
     suspend fun setVerticalLayout(vertical: Boolean)

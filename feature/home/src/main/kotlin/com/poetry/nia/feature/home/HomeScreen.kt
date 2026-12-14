@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -34,6 +35,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -43,10 +47,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.poetry.nia.core.designsystem.component.CinnabarSeal
 import com.poetry.nia.core.designsystem.component.XuanPaperBackground
 import com.poetry.nia.core.designsystem.theme.LocalPoetryColors
+import com.poetry.nia.core.model.AccentColorTheme
+import com.poetry.nia.core.model.PaperTheme
 import com.poetry.nia.core.model.PinyinChar
 import com.poetry.nia.core.model.Poem
+import com.poetry.nia.core.model.PoemFontStyle
 import com.poetry.nia.core.model.ReadingPreferences
 import com.poetry.nia.core.ui.PoemListCard
+import com.poetry.nia.core.ui.ReadingSettingsSheet
 import com.poetry.nia.core.ui.RubyPoemLine
 
 @Composable
@@ -61,6 +69,12 @@ fun HomeRoute(
         onShuffleDaily = viewModel::shuffleDailyPoem,
         onSelectCollection = viewModel::selectCollection,
         onToggleBookmark = viewModel::toggleBookmark,
+        onTogglePinyin = viewModel::setShowPinyin,
+        onSelectPaperTheme = viewModel::setPaperTheme,
+        onSelectAccentTheme = viewModel::setAccentTheme,
+        onSelectFontStyle = viewModel::setFontStyle,
+        onFontScaleChange = viewModel::setFontScale,
+        onToggleVertical = viewModel::setVerticalLayout,
     )
 }
 
@@ -71,8 +85,15 @@ fun HomeScreen(
     onShuffleDaily: () -> Unit,
     onSelectCollection: (HomeCollection) -> Unit,
     onToggleBookmark: (Long) -> Unit,
+    onTogglePinyin: (Boolean) -> Unit,
+    onSelectPaperTheme: (PaperTheme) -> Unit,
+    onSelectAccentTheme: (AccentColorTheme) -> Unit,
+    onSelectFontStyle: (PoemFontStyle) -> Unit,
+    onFontScaleChange: (Float) -> Unit,
+    onToggleVertical: (Boolean) -> Unit,
 ) {
     val colors = LocalPoetryColors.current
+    var showThemeSheet by remember { mutableStateOf(false) }
 
     XuanPaperBackground {
         LazyColumn(
@@ -92,11 +113,11 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        CinnabarSeal(text = "诗", size = 26.dp)
+                        CinnabarSeal(text = "拾", size = 26.dp)
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "西窗诗韵",
+                                text = "拾韵",
                                 style = MaterialTheme.typography.headlineSmall,
                                 color = colors.inkPrimary,
                             )
@@ -107,12 +128,21 @@ fun HomeScreen(
                             )
                         }
                     }
-                    IconButton(onClick = onShuffleDaily) {
-                        Icon(
-                            imageVector = Icons.Outlined.Refresh,
-                            contentDescription = "换一首每日诗词",
-                            tint = colors.inkSecondary,
-                        )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(onClick = { showThemeSheet = true }) {
+                            Icon(
+                                imageVector = Icons.Outlined.Palette,
+                                contentDescription = "主题配色",
+                                tint = colors.accent,
+                            )
+                        }
+                        IconButton(onClick = onShuffleDaily) {
+                            Icon(
+                                imageVector = Icons.Outlined.Refresh,
+                                contentDescription = "换一首每日诗词",
+                                tint = colors.inkSecondary,
+                            )
+                        }
                     }
                 }
             }
@@ -193,6 +223,19 @@ fun HomeScreen(
                 }
             }
         }
+    }
+
+    if (showThemeSheet) {
+        ReadingSettingsSheet(
+            preferences = uiState.preferences,
+            onDismiss = { showThemeSheet = false },
+            onTogglePinyin = onTogglePinyin,
+            onSelectPaperTheme = onSelectPaperTheme,
+            onSelectAccentTheme = onSelectAccentTheme,
+            onSelectFontStyle = onSelectFontStyle,
+            onFontScaleChange = onFontScaleChange,
+            onToggleVertical = onToggleVertical,
+        )
     }
 }
 

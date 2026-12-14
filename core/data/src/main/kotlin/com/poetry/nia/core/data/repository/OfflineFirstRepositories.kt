@@ -7,6 +7,7 @@ import com.poetry.nia.core.database.model.BookmarkEntity
 import com.poetry.nia.core.database.model.RecentSearchEntity
 import com.poetry.nia.core.database.model.asExternalModel
 import com.poetry.nia.core.datastore.PoetryPreferencesDataSource
+import com.poetry.nia.core.model.AccentColorTheme
 import com.poetry.nia.core.model.Author
 import com.poetry.nia.core.model.PaperTheme
 import com.poetry.nia.core.model.Poem
@@ -160,6 +161,9 @@ class OfflineFirstUserDataRepository @Inject constructor(
 
     override suspend fun setPaperTheme(theme: PaperTheme) =
         preferencesDataSource.setPaperTheme(theme)
+
+    override suspend fun setAccentTheme(accent: AccentColorTheme) =
+        preferencesDataSource.setAccentTheme(accent)
 
     override suspend fun setFontStyle(fontStyle: PoemFontStyle) =
         preferencesDataSource.setFontStyle(fontStyle)

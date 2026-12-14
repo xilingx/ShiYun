@@ -7,6 +7,7 @@ import com.poetry.nia.core.data.repository.BookmarkRepository
 import com.poetry.nia.core.data.repository.PoemRepository
 import com.poetry.nia.core.data.repository.UserDataRepository
 import com.poetry.nia.core.domain.pinyin.PinyinAnnotator
+import com.poetry.nia.core.model.AccentColorTheme
 import com.poetry.nia.core.model.PaperTheme
 import com.poetry.nia.core.model.PinyinChar
 import com.poetry.nia.core.model.PoemDetail
@@ -72,6 +73,10 @@ class PoemDetailViewModel @Inject constructor(
 
     fun setPaperTheme(theme: PaperTheme) {
         viewModelScope.launch { userDataRepository.setPaperTheme(theme) }
+    }
+
+    fun setAccentTheme(accent: AccentColorTheme) {
+        viewModelScope.launch { userDataRepository.setAccentTheme(accent) }
     }
 
     fun setFontStyle(style: PoemFontStyle) {

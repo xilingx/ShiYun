@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.poetry.nia.core.model.AccentColorTheme
 import com.poetry.nia.core.model.PaperTheme
 import com.poetry.nia.core.model.PoemFontStyle
 import com.poetry.nia.core.model.ReadingPreferences
@@ -32,6 +33,7 @@ class PoetryPreferencesDataSource @Inject constructor(
     private object Keys {
         val SHOW_PINYIN = booleanPreferencesKey("show_pinyin")
         val PAPER_THEME = stringPreferencesKey("paper_theme")
+        val ACCENT_THEME = stringPreferencesKey("accent_theme")
         val FONT_STYLE = stringPreferencesKey("font_style")
         val FONT_SCALE = floatPreferencesKey("font_scale")
         val IS_VERTICAL = booleanPreferencesKey("is_vertical_layout")
@@ -43,6 +45,9 @@ class PoetryPreferencesDataSource @Inject constructor(
             paperTheme = prefs[Keys.PAPER_THEME]?.let { name ->
                 PaperTheme.entries.firstOrNull { it.name == name }
             } ?: PaperTheme.XUAN_WHITE,
+            accentTheme = prefs[Keys.ACCENT_THEME]?.let { name ->
+                AccentColorTheme.entries.firstOrNull { it.name == name }
+            } ?: AccentColorTheme.CINNABAR,
             fontStyle = prefs[Keys.FONT_STYLE]?.let { name ->
                 PoemFontStyle.entries.firstOrNull { it.name == name }
             } ?: PoemFontStyle.SERIF,
@@ -57,6 +62,10 @@ class PoetryPreferencesDataSource @Inject constructor(
 
     suspend fun setPaperTheme(theme: PaperTheme) {
         dataStore.edit { it[Keys.PAPER_THEME] = theme.name }
+    }
+
+    suspend fun setAccentTheme(accent: AccentColorTheme) {
+        dataStore.edit { it[Keys.ACCENT_THEME] = accent.name }
     }
 
     suspend fun setFontStyle(fontStyle: PoemFontStyle) {

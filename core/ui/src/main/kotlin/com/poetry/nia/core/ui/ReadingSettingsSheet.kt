@@ -7,18 +7,25 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
@@ -30,20 +37,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.poetry.nia.core.designsystem.theme.LocalPoetryColors
+import com.poetry.nia.core.designsystem.theme.accentColorsFor
 import com.poetry.nia.core.designsystem.theme.paletteFor
+import com.poetry.nia.core.model.AccentColorTheme
 import com.poetry.nia.core.model.PaperTheme
 import com.poetry.nia.core.model.PoemFontStyle
 import com.poetry.nia.core.model.ReadingPreferences
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ReadingSettingsSheet(
     preferences: ReadingPreferences,
     onDismiss: () -> Unit,
     onTogglePinyin: (Boolean) -> Unit,
     onSelectPaperTheme: (PaperTheme) -> Unit,
+    onSelectAccentTheme: (AccentColorTheme) -> Unit,
     onSelectFontStyle: (PoemFontStyle) -> Unit,
     onFontScaleChange: (Float) -> Unit,
     onToggleVertical: (Boolean) -> Unit,
@@ -58,14 +69,116 @@ fun ReadingSettingsSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                text = "阅读纸墨设置",
+                text = "主题配色与纸墨设置",
                 style = MaterialTheme.typography.titleLarge,
                 color = colors.inkPrimary,
             )
+
+            // Paper theme swatches
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("纸张背景", style = MaterialTheme.typography.titleMedium, color = colors.inkPrimary)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    PaperTheme.entries.forEach { theme ->
+                        val previewPalette = paletteFor(theme, preferences.accentTheme)
+                        val selected = theme == preferences.paperTheme
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable { onSelectPaperTheme(theme) }
+                                .padding(6.dp),
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clip(CircleShape)
+                                    .background(previewPalette.background)
+                                    .border(
+                                        width = if (selected) 2.5.dp else 1.dp,
+                                        color = if (selected) colors.accent else colors.divider,
+                                        shape = CircleShape,
+                                    ),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (selected) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Check,
+                                        contentDescription = null,
+                                        tint = colors.accent,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                }
+                            }
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = theme.displayName,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (selected) colors.accent else colors.inkSecondary,
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Chinese traditional accent color swatches
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("主题配色", style = MaterialTheme.typography.titleMedium, color = colors.inkPrimary)
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    AccentColorTheme.entries.forEach { accent ->
+                        val (swatchColor, _) = accentColorsFor(accent, colors.isDark)
+                        val selected = accent == preferences.accentTheme
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable { onSelectAccentTheme(accent) }
+                                .padding(horizontal = 6.dp, vertical = 4.dp),
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(34.dp)
+                                    .clip(CircleShape)
+                                    .background(swatchColor)
+                                    .border(
+                                        width = if (selected) 2.5.dp else 0.dp,
+                                        color = if (selected) colors.inkPrimary else Color.Transparent,
+                                        shape = CircleShape,
+                                    ),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (selected) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Check,
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                }
+                            }
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = accent.displayName,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (selected) colors.accent else colors.inkSecondary,
+                            )
+                        }
+                    }
+                }
+            }
+
+            HorizontalDivider(color = colors.divider)
 
             // Pinyin toggle
             Row(
@@ -102,45 +215,6 @@ fun ReadingSettingsSheet(
             }
 
             HorizontalDivider(color = colors.divider)
-
-            // Paper theme swatches
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("纸张背景", style = MaterialTheme.typography.titleMedium, color = colors.inkPrimary)
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    PaperTheme.entries.forEach { theme ->
-                        val previewPalette = paletteFor(theme)
-                        val selected = theme == preferences.paperTheme
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
-                                .clickable { onSelectPaperTheme(theme) }
-                                .padding(6.dp),
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(40.dp)
-                                    .clip(CircleShape)
-                                    .background(previewPalette.background)
-                                    .border(
-                                        width = if (selected) 2.5.dp else 1.dp,
-                                        color = if (selected) colors.accent else colors.divider,
-                                        shape = CircleShape,
-                                    ),
-                            )
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                text = theme.displayName,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = if (selected) colors.accent else colors.inkSecondary,
-                            )
-                        }
-                    }
-                }
-            }
 
             // Font style chips
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
