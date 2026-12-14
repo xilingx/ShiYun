@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cinnabar red seal square -->
+    <path
+        android:fillColor="#8C1818"
+        android:pathData="M32,26 h44 a6,6 0 0,1 6,6 v44 a6,6 0 0,1 -6,6 h-44 a6,6 0 0,1 -6,-6 v-44 a6,6 0 0,1 6,-6 z" />
+    <!-- Subtle inner ivory seal border -->
+    <path
+        android:strokeColor="#FFF8F2"
+        android:strokeWidth="1.8"
+        android:fillColor="#00000000"
+        android:pathData="M35,31 h38 a4,4 0 0,1 4,4 v38 a4,4 0 0,1 -4,4 h-38 a4,4 0 0,1 -4,-4 v-38 a4,4 0 0,1 4,-4 z" />
+    <!-- Minimalist traditional window lattice / scroll motif -->
+    <path
+        android:strokeColor="#FFF8F2"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M44,42 L64,42 M54,42 L54,66 M44,54 L64,54 M44,66 L64,66" />
+</vector>

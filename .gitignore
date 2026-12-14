@@ -1,0 +1,32 @@
+# Gradle & Build outputs
+.gradle/
+build/
+**/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local configuration
+local.properties
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Keystores & logs
+*.jks
+*.keystore
+*.log
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Python cache
+scripts/__pycache__/
+*.pyc
