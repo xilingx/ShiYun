@@ -49,9 +49,9 @@ import com.poetry.nia.core.designsystem.component.XuanPaperBackground
 import com.poetry.nia.core.designsystem.theme.LocalPoetryColors
 import com.poetry.nia.core.ui.PoemListCard
 
-private val DYNASTY_FILTERS = listOf("唐", "宋", "元", "清", "五代", "汉魏", "先秦")
+private val DYNASTY_FILTERS = listOf("唐", "宋", "明", "清", "元", "魏晋南北朝", "汉", "五代", "辽金", "隋", "先秦")
 private val CATEGORY_FILTERS = listOf("诗", "词", "曲", "诗经", "楚辞")
-private val HOT_POETS = listOf("李白", "杜甫", "苏轼", "辛弃疾", "李清照", "陆游", "王安石", "王维", "白居易", "李煜", "纳兰性德", "曹操")
+private val HOT_POETS = listOf("李白", "杜甫", "苏轼", "辛弃疾", "李清照", "陆游", "王安石", "杨慎", "唐寅", "陶渊明", "纳兰性德", "龚自珍")
 private val HOT_THEMES = listOf("明月", "春风", "江南", "相思", "长安", "梅花", "秋水", "山水")
 
 @Composable

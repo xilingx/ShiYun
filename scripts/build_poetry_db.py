@@ -4,6 +4,7 @@ Build offline Room-compatible SQLite database (poetry.db) and offline
 pinyin dictionary (poetry_pinyin_dict.json) from chinese-poetry/chinese-poetry.
 """
 
+import csv
 import glob
 import json
 import os
@@ -12,6 +13,8 @@ import sqlite3
 import sys
 from pathlib import Path
 from typing import Dict, List, Set, Tuple
+
+csv.field_size_limit(10 * 1024 * 1024)
 
 import zhconv
 from pypinyin import Style, pinyin
@@ -236,12 +239,13 @@ def load_json_safe(path: Path):
 
 def main():
     if len(sys.argv) < 4:
-        print("Usage: build_poetry_db.py <chinese-poetry-repo-dir> <output-db-path> <output-pinyin-json>")
+        print("Usage: build_poetry_db.py <chinese-poetry-repo-dir> <output-db-path> <output-pinyin-json> [werner-poetry-dir]")
         sys.exit(1)
 
     repo_dir = Path(sys.argv[1])
     db_path = Path(sys.argv[2])
     pinyin_path = Path(sys.argv[3])
+    werner_dir = Path(sys.argv[4]) if len(sys.argv) >= 5 else None
 
     db_path.parent.mkdir(parents=True, exist_ok=True)
     pinyin_path.parent.mkdir(parents=True, exist_ok=True)
@@ -513,6 +517,93 @@ def main():
                         dynasty=dyn,
                         desc=item.get("desc", "") or item.get("description", "") or item.get("short_description", ""),
                     )
+
+    if werner_dir and werner_dir.exists():
+        print("7b. Merging Werneror/Poetry (all classical dynasties: 汉/魏晋南北朝/隋/辽金/元/明/清)...")
+        cipai_set: Set[str] = set()
+        cipai_file = werner_dir / "cipai_2.txt"
+        if cipai_file.exists():
+            for line in cipai_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+                cp = line.strip()
+                if len(cp) >= 2:
+                    cipai_set.add(cp)
+
+        werner_files = [
+            ("先秦.csv", "先秦"),
+            ("秦.csv", "先秦"),
+            ("汉.csv", "汉"),
+            ("魏晋.csv", "魏晋南北朝"),
+            ("魏晋末南北朝初.csv", "魏晋南北朝"),
+            ("南北朝.csv", "魏晋南北朝"),
+            ("隋.csv", "隋"),
+            ("隋末唐初.csv", "隋"),
+            ("辽.csv", "辽金"),
+            ("金.csv", "辽金"),
+            ("宋末金初.csv", "辽金"),
+            ("金末元初.csv", "辽金"),
+            ("元.csv", "元"),
+            ("宋末元初.csv", "元"),
+            ("元末明初.csv", "明"),
+            ("明_1.csv", "明"),
+            ("明_2.csv", "明"),
+            ("明_3.csv", "明"),
+            ("明_4.csv", "明"),
+            ("明末清初.csv", "明"),
+            ("清_1.csv", "清"),
+            ("清_2.csv", "清"),
+            ("清末民国初.csv", "清"),
+            ("清末近现代初.csv", "清"),
+        ]
+        featured_classic_poets = {
+            "陶渊明", "曹植", "谢灵运", "鲍照", "嵇康", "阮籍",
+            "杨慎", "唐寅", "于谦", "王守仁", "高启", "文徵明", "汤显祖", "戚继光",
+            "龚自珍", "郑燮", "袁枚", "黄景仁", "林则徐", "王国维", "元好问",
+        }
+        sentence_split_re = re.compile(r"(?<=[。！？])")
+
+        werner_added = 0
+        for fname, norm_dynasty in werner_files:
+            fpath = werner_dir / fname
+            if not fpath.exists():
+                continue
+            with open(fpath, "r", encoding="utf-8", errors="replace") as f:
+                reader = csv.reader(f)
+                header = next(reader, None)
+                for row in reader:
+                    if len(row) < 4:
+                        continue
+                    title_raw = row[0].strip()
+                    author_raw = row[2].strip() or "佚名"
+                    body_raw = row[3].strip()
+                    if not title_raw or not body_raw or len(body_raw) > 4000:
+                        continue
+                    # Split dense single-line body into clean poetic lines
+                    lines = [s.strip() for s in sentence_split_re.split(body_raw) if s.strip()]
+                    content = "\n".join(lines) if lines else body_raw
+                    # Detect Ci vs Shi via cipai list
+                    title_head = title_raw.split()[0].split("·")[0].split("・")[0]
+                    is_ci = title_head in cipai_set
+                    cat = "词" if is_ci else "诗"
+                    rhy = title_head if is_ci else ""
+                    is_feat = 1 if (author_raw in featured_classic_poets and len(lines) <= 6) else 0
+                    before = len(poems_map)
+                    # Werneror CSV is already Simplified Chinese; skip slow zhconv
+                    first_line = content.split("\n")[0][:12]
+                    key = (title_raw, author_raw, first_line)
+                    if key not in poems_map:
+                        poems_map[key] = {
+                            "title": title_raw,
+                            "author": author_raw,
+                            "dynasty": norm_dynasty,
+                            "category": cat,
+                            "content": content,
+                            "tags": [f"{norm_dynasty}{cat}"],
+                            "rhythmic": rhy,
+                            "is_featured": is_feat,
+                        }
+                        werner_added += 1
+            print(f"  Merged {fname} -> total poems: {len(poems_map)}")
+        print(f"Werneror/Poetry added {werner_added} new poems.")
 
     print(f"Total unique poems: {len(poems_map)}, authors: {len(authors_map)}")
 

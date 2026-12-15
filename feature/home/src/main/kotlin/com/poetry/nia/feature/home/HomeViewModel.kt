@@ -39,7 +39,10 @@ enum class HomeCollection(
     ALL_TANG("全唐诗", dynasty = "唐", category = "诗"),
     ALL_SONG_CI("全宋词", dynasty = "宋", category = "词"),
     ALL_SONG_SHI("全宋诗", dynasty = "宋", category = "诗"),
+    MING("明代诗词", dynasty = "明"),
+    QING("清代诗词", dynasty = "清"),
     YUAN_QU("元曲", dynasty = "元", category = "曲"),
+    WEI_JIN("魏晋南北朝", dynasty = "魏晋南北朝"),
 }
 
 data class HomeUiState(

@@ -22,8 +22,8 @@
   - **搜索**：支持诗名、诗人、诗句全文防抖检索 + 朝代/体裁组合筛选 + 搜索历史管理 + 名家诗人/经典意象快捷标签。
   - **收藏**：本地 Room 独立库持久化珍藏诗词，支持按朝代快速过滤，与首页/搜索/详情页实时同步。
   - **详情页**：全屏宣纸阅读、逐字注音、纸墨样式弹窗、一键复制全文、附带诗人小传。
-- **离线全量词库（方案 B 典藏版）**：
-  - 内置 **344,323 首**去重并转为简体中文的古诗词（覆盖全唐诗、全宋诗、全宋词、元曲、诗经、楚辞、五代诗词、曹操诗集、纳兰词）及 **13,236 位**诗人小传，完全离线可用。
+- **离线全朝代大满贯词库**：
+  - 融合 `chinese-poetry/chinese-poetry` 与 `Werneror/Poetry`，内置 **792,301 首**去重简体古诗词（完整覆盖先秦、汉、魏晋南北朝、隋、唐、五代、宋、辽金、元、明、清）及 **13,236 位**诗人小传，离线拼音词典覆盖 **13,829 个汉字**。
 
 ---
 
@@ -93,5 +93,5 @@ python scripts/build_poetry_db.py \
 
 ## 数据致谢
 
-- 诗词与诗人数据源自开源项目 [chinese-poetry/chinese-poetry](https://github.com/chinese-poetry/chinese-poetry)，感谢社区维护者的无私整理与贡献。
+- 诗词与诗人数据源自开源项目 [chinese-poetry/chinese-poetry](https://github.com/chinese-poetry/chinese-poetry) 与 [Werneror/Poetry](https://github.com/Werneror/Poetry)，感谢社区维护者的无私整理与贡献。
 - 架构范式参考 Google 官方示例 [android/nowinandroid](https://github.com/android/nowinandroid)。
